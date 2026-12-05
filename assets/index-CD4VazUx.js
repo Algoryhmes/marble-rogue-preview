@@ -5138,6 +5138,9 @@ uniform float uPulse;`).replace("#include <color_fragment>",`#include <color_fra
   .op-market .op-mrow { flex-wrap: nowrap; }
   .op-market .op-up { min-height: 44px; }
 }
+/* Task 6: the ALLY STALL's head is long (name · purse · satchel): in a short landscape strip it pushed the third ware
+   off the right edge at 812x375. The stall hides the upgrade row, so its market stacks head over wares. */
+@media (min-width: 561px) and (max-height: 500px) { .op-camp.op-stall .op-market { flex-direction: column; } }
 .op-camp .op-home { flex-direction: row; min-width: 0; width: 100%; font-size: 12px; letter-spacing: .12em;
   border-color: rgba(190, 200, 255, .55); color: #dfe4ff; }
 .op-camp .op-home.op-armed { background: rgba(120, 30, 40, .85); border-color: #ff8a8a; color: #fff; }
