@@ -1,0 +1,14 @@
+var c=Object.defineProperty;var f=(o,e,t)=>e in o?c(o,e,{enumerable:!0,configurable:!0,writable:!0,value:t}):o[e]=t;var h=(o,e,t)=>f(o,typeof e!="symbol"?e+"":e,t);import{B as m,F as v,S as p,n as d,a as g}from"./three-D6_qWP_A.js";class x{constructor(e,t){h(this,"mesh");h(this,"mat");const s=[],a=t/2;for(const r of e)for(const[u,l]of[[-1,-1],[-1,1],[1,1],[-1,-1],[1,1],[1,-1]])s.push(r.x+u*a,r.y+.03,r.z+l*a);const i=new m;i.setAttribute("position",new v(s,3)),this.mat=new p({transparent:!0,depthWrite:!1,polygonOffset:!0,polygonOffsetFactor:-2,polygonOffsetUnits:-2,uniforms:{uAt:{value:new d},uDir:{value:new d(0,1)},uK:{value:0},uBeat:{value:0},uSize:{value:1}},vertexShader:"varying vec2 vG; void main(){ vG=position.xz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",fragmentShader:`varying vec2 vG; uniform vec2 uAt,uDir; uniform float uK,uBeat,uSize;
+        float seg(vec2 p,vec2 a,vec2 b,float ra,float rb){ vec2 d=b-a; float k=clamp(dot(p-a,d)/dot(d,d),0.,1.); return length(p-a-d*k)-mix(ra,rb,k); }
+        void main(){
+          vec2 w=(vG-uAt)/uSize, p=vec2(dot(w,uDir),abs(dot(w,vec2(-uDir.y,uDir.x))));   // x ahead, y to his side
+          float s=1.-.1*uBeat, d=seg(p,vec2(1.5,0.),vec2(-1.6,0.),1.15,1.2);
+          d=min(d,seg(p,vec2(1.9,0.),vec2(3.1,0.),1.05,1.15));   // his round head, so that one sees which way he flies
+          d=min(d,seg(p,vec2(-1.4,0.),vec2(-4.,0.),1.,1.7));
+          d=min(d,seg(p,vec2(.7,.6),vec2(1.1,5.4*s),1.5,1.6));
+          d=min(d,seg(p,vec2(1.,5.*s),vec2(.5,8.2*s),1.7,1.));
+          for(int i=0;i<6;i++){ float a=1.62-float(i)*.27; vec2 q=vec2(.9,7.*s); d=min(d,seg(p,q,q+vec2(1.-cos(a-1.62)*1.2-float(i)*.62,(4.9-float(i)*.5)*sin(a)*s),.5,.2)); }
+          float k=1.-smoothstep(-.5,.75,d);
+          gl_FragColor=vec4(.004,.008,.012,k*uK);
+          if(gl_FragColor.a<.004) discard;
+        }`}),this.mesh=new g(i,this.mat),this.mesh.frustumCulled=!1,this.mesh.renderOrder=3,this.mesh.visible=!1}set(e,t){const s=this.mat.uniforms;this.mesh.visible=e.k>.003,this.mesh.visible&&(s.uAt.value.set(e.x,e.z),s.uDir.value.set(e.dx,e.dz),s.uK.value=e.k,s.uSize.value=e.size,s.uBeat.value=.5+.5*Math.sin(t*1.3))}dispose(){this.mesh.geometry.dispose(),this.mat.dispose()}}const z=13,n=2,w=6;class b{constructor(e,t){h(this,"shade");h(this,"t",0);h(this,"d");this.scene=e,this.v=t;const s=t.to.x-t.from.x,a=t.to.z-t.from.z,i=Math.hypot(s,a)||1;this.d={x:s/i,z:a/i,far:i},this.shade=new x(t.floor,t.cell),e.add(this.shade.mesh)}update(e){this.t+=e;const{d:t,v:s}=this,a=t.far+n+w,i=Math.min(1,this.t*z/a),r=a*i-n;return this.shade.set({x:s.from.x+t.x*r,z:s.from.z+t.z*r,dx:t.x,dz:t.z,k:.82*Math.min(1,7*i)*Math.min(1,6*(1-i)),size:.5},this.t),i<1}dispose(){this.scene.remove(this.shade.mesh),this.shade.dispose()}}export{x as OwlShade,b as OwlWay};
